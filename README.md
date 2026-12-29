@@ -1,40 +1,41 @@
-Asteroid precovery log
+# Asteroid precovery log
 
 I am an amateur in Spain. I look for risk-listed asteroids (NASA/JPL Sentry) in public archival images from the Dark Energy Camera (DECam), using a Raspberry Pi and an AI assistant (Claude) that writes the code and runs the calculations.
 
-This page records the rules of each search before I look at the images. For every plan I publish its SHA-256 fingerprint. If the plan is later changed, even by one character, the fingerprint no longer matches.
+This page records the rules of each search **before** I look at the images. For every plan I publish its SHA-256 fingerprint. If the plan is later changed, even by one character, the fingerprint no longer matches.
 
 Nothing here is an official result. Measurements only count once the Minor Planet Center has reviewed them.
 
-Read this first: what the older entries do not prove
+## Read this first: what the older entries do not prove
 
-The plans below were frozen on my own computer on 27 and 28 December 2026, but I published their fingerprints here only afterwards, when I already knew the results. So this page does not prove that they came first. I list them for completeness.
+The plans below were frozen on my own computer on 27 and 28 December 2026, but I published their fingerprints here only afterwards, when I already knew the results. So this page **does not prove** that they came first. I list them for completeness.
 
 From the next search on, the fingerprint goes up here before I look at any image.
 
-Fingerprints published after the fact
+## Fingerprints published after the fact
 
 Times are local time in Spain (UTC+1).
 
-Written	Plan	SHA-256
-27 Dec 2026, 22:16	Stacking of 476 archival images	163df7c62cc8dcc2854abd29afce25466bd96b0883dea92ee6cea8b0844b51ac
-28 Dec 2026, 09:23	Check of the 8 alerts from that search	531eb60fa83340362b2eecba07e3021b768037f6f7927d0b81e6979a3430f66a
-28 Dec 2026, 10:20	Revised false-track test (failed its rehearsal, not used)	8237eb0e7720598426072f363d8164d7350c4f5285c33777b471758845ca47f9
-28 Dec 2026, 11:07	Predicted position of 2016 GF1 in March 2016	13925de8649f2cf07807f54d91173bc3205fe4ac7177d9b619f49c933328ec6a
-28 Dec 2026, 12:23	Groups dropped by an earlier rule	47409058a38e83e6171c381f3fe8d19d591b329ae8c949e2e9b2efb6ad03f542
-28 Dec 2026, 19:02	Search for long trails in 59 images	ce5a0160f787cb403703020331a3b751680ef1733bf69db1d4e9339cb57587c2
+| Written | Plan | SHA-256 |
+|---|---|---|
+| 27 Dec 2026, 22:16 | Stacking of 476 archival images | `163df7c62cc8dcc2854abd29afce25466bd96b0883dea92ee6cea8b0844b51ac` |
+| 28 Dec 2026, 09:23 | Check of the 8 alerts from that search | `531eb60fa83340362b2eecba07e3021b768037f6f7927d0b81e6979a3430f66a` |
+| 28 Dec 2026, 10:20 | Revised false-track test (failed its rehearsal, not used) | `8237eb0e7720598426072f363d8164d7350c4f5285c33777b471758845ca47f9` |
+| 28 Dec 2026, 11:07 | Predicted position of 2016 GF1 in March 2016 | `13925de8649f2cf07807f54d91173bc3205fe4ac7177d9b619f49c933328ec6a` |
+| 28 Dec 2026, 12:23 | Groups dropped by an earlier rule | `47409058a38e83e6171c381f3fe8d19d591b329ae8c949e2e9b2efb6ad03f542` |
+| 28 Dec 2026, 19:02 | Search for long trails in 59 images | `ce5a0160f787cb403703020331a3b751680ef1733bf69db1d4e9339cb57587c2` |
 
-Fingerprints published before looking
+## Fingerprints published before looking
 
 None yet.
 
-Data
+## Data
 
-• Images: NOIRLab Astro Data Archive (DECam).
-• Orbits and risk list: NASA/JPL.
-• Published observations: Minor Planet Center.
-• Star positions: ESA Gaia DR3.
+- Images: NOIRLab Astro Data Archive (DECam).
+- Orbits and risk list: NASA/JPL.
+- Published observations: Minor Planet Center.
+- Star positions: ESA Gaia DR3.
 
-Earlier work this builds on
+## Earlier work this builds on
 
-Searching the DECam archive for risk-listed asteroids is not a new idea. The EURONEAR team did it for images up to July 2019: Vaduvescu et al. 2020, arXiv:2009.00807.
+Searching the DECam archive for risk-listed asteroids is not a new idea. The EURONEAR team did it for images up to July 2019: Vaduvescu et al. 2020, [arXiv:2009.00807](https://arxiv.org/abs/2009.00807).
