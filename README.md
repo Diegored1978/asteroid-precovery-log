@@ -32,6 +32,7 @@ Times are local time in Spain (UTC+1). The plan file, with its image list and ru
 | Written | Plan | SHA-256 |
 |---|---|---|
 | 30 Dec 2026, 00:59 | Search for trails in 14 images taken before 11 July 2019 | `0dc30731a73b7c42cbd517f6b22ef60422e482b3d92ec743cc81c0978564219e` |
+| 30 Dec 2026, 12:15 | Answer key for a blind check by a second person (8 images) | `a248325809931af4505319f1c8e18cf2d1307fb380644d635c3c84d59ab9d7e6` |
 
 ## Data
 
