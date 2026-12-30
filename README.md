@@ -27,7 +27,11 @@ Times are local time in Spain (UTC+1).
 
 ## Fingerprints published before looking
 
-None yet.
+Times are local time in Spain (UTC+1). The plan file, with its image list and rules, will be published after the search.
+
+| Written | Plan | SHA-256 |
+|---|---|---|
+| 30 Dec 2026, 00:59 | Search for trails in 14 images taken before 11 July 2019 | `0dc30731a73b7c42cbd517f6b22ef60422e482b3d92ec743cc81c0978564219e` |
 
 ## Data
 
