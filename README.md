@@ -34,6 +34,8 @@ Times are local time in Spain (UTC+1). The plan file, with its image list and ru
 | 30 Dec 2026, 00:59 | Search for trails in 14 images taken before 11 July 2019 | `0dc30731a73b7c42cbd517f6b22ef60422e482b3d92ec743cc81c0978564219e` |
 | 30 Dec 2026, 12:15 | Answer key for a blind check by a second person (8 images) | `a248325809931af4505319f1c8e18cf2d1307fb380644d635c3c84d59ab9d7e6` |
 | 1 Jan 2027, 10:37 | Benchmark of the detection-check protocol: 500 negative and 25 positive cases | `ebaba3b940c1713660228041137920a7aa1174e364a780514cf97a557b3e7248` |
+| 1 Jan 2027, 12:31 | Benchmark of the stacking protocol, v2 (supersedes v1; two errors found before running) | `93f7bde980e36d9a19c9012d40f955c119656208de882781f5f77f64b696d6ea` |
+| 1 Jan 2027, 12:28 | Stacking program recovered from the original notebook | `506fa17094f31cde5771a798dd216ac0a32b7ea9cc1340d89baaddab592f843c` |
 
 ## Data
 
