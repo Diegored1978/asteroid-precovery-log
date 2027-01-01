@@ -1,0 +1,79 @@
+{
+ "nombre": "Banco de pruebas del protocolo de apilado",
+ "version": 3,
+ "congelado_utc": "2027-01-01T12:40:24Z",
+ "anula": {
+  "v2_sha256": "93f7bde980e36d9a19c9012d40f955c119656208de882781f5f77f64b696d6ea",
+  "resultado_anulado": "5 falsos avisos en 1200 ensayos (0,42 %)",
+  "motivos": [
+   "Se ejecutaron 1200 ensayos en 6 grupos, no los 3400 en 17 del plan.",
+   "Se apartaron por 'deteccion propia' grupos que el protocolo original habia rechazado (2022 RJ2, 2023 VV1, 2024 CJ1); sesgo a nuestro favor.",
+   "La semilla dependia de hash() de Python y no era repetible.",
+   "Cerca del 10 % de las pistas falsas caia fuera del recorte, lo que ablandaba el control A3.",
+   "El plan decia que faltaban datos para trayectorias falsas; los CCD completos estaban en disco."
+  ]
+ },
+ "programas_sha256": {
+  "apilador.py": "506fa17094f31cde5771a798dd216ac0a32b7ea9cc1340d89baaddab592f843c",
+  "medidor3.py": "ec3d1bc47e6350a3f3e01097352c14d44a4009e1b3b48a33c9df5575c12903cb",
+  "buscador_v2.py": "210ff6744c8c4b450616741ea29d75f57600e5251f5f74d993434d21dae78286",
+  "validador_v3.py": "8c9c1514f02d1d230cdc8e4813b86ea7b3f0e95154ed98c0b0508b553fa93495"
+ },
+ "por_que_somos_exigentes": [
+  "Una deteccion falsa hace perder tiempo a quien la revisa y puede estropear una orbita publicada; un asteroide que se nos escapa solo queda sin encontrar.",
+  "AAVSO ha endurecido en 2026 la entrada de envios por el mal uso de la IA, y el MPC ha avisado de detecciones falsas en observaciones apiladas.",
+  "El programa lo escribe una IA y lo usa un aficionado: la carga de la prueba es nuestra.",
+  "En desarrollo el primer filtro dio 17 falsos avisos en 1000 pistas, con aspecto de fuentes fijas que cruzan la trayectoria."
+ ],
+ "control_nuevo_A5": {
+  "que": "Cada foto debe aportar lo que le toca a una fuente de brillo constante que viaja con el asteroide.",
+  "margen_de_brillo": 0.3,
+  "se_rechaza_si_p_menor_que": 0.01,
+  "como_se_eligio": "Con 5 grupos ya quemados y 1000 pistas: quito 17 de 17 falsos avisos. Elegido viendo esos datos; no cuenta como prueba.",
+  "precio_conocido": "En desarrollo la deteccion a SN 10 bajo del 72 % al 63 %, y a SN 8 del 39 % al 33 %."
+ },
+ "validacion": {
+  "grupos": [
+   "2017 VV12",
+   "2018 CN",
+   "2018 MC5",
+   "2021 US1",
+   "2022 RJ2",
+   "2023 KZ2",
+   "2023 VV1",
+   "2023 XQ16",
+   "2024 CJ1"
+  ],
+  "criterio_de_grupos": "3 o mas fotos, s95<=3 arcsec, no quemados y rechazados por el protocolo original",
+  "pistas_por_grupo": {
+   "2017 VV12": 200,
+   "2018 CN": 200,
+   "2018 MC5": 200,
+   "2021 US1": 200,
+   "2022 RJ2": 200,
+   "2023 KZ2": 200,
+   "2023 VV1": 200,
+   "2023 XQ16": 200,
+   "2024 CJ1": 200
+  },
+  "pistas_total": 1800,
+  "inyecciones_por_nivel": 900,
+  "semilla": 20270104,
+  "distancia_minima_arcsec": 112.0,
+  "ya_visto": "De estos grupos solo se ha mirado el recorte de +-39 arcsec alrededor del asteroide; las pistas no lo tocan. La geometria se comprobo sin calcular senal."
+ },
+ "aprobado": {
+  "falsos_avisos": "como mucho 3 por cada 1000 pistas (tasa observada)",
+  "perdida": "A5 no pierde mas del 15 % de los inyectados a SN 10 que pasan el primer filtro",
+  "regla": "Deben cumplirse las dos. Una sola ejecucion. Si suspende se publica igual y no se retocan umbrales con estos datos."
+ },
+ "se_publica": "Todos los recuentos, por grupo y por nivel, con intervalo de Wilson al 95 %.",
+ "limites": [
+  "Mide el primer filtro mas A5, no la comparacion posterior con fotos de otras fechas.",
+  "Las pistas de un grupo comparten fotos: no son del todo independientes.",
+  "La inyeccion es una mancha gaussiana con 20 % de dispersion de brillo, no un asteroide real.",
+  "No demuestra que ningun objeto concreto exista."
+ ],
+ "autor": "D. Martin de Vidales Martinez, con Claude, en una Raspberry Pi 5",
+ "licencia": "CC BY 4.0"
+}
