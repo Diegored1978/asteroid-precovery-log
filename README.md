@@ -39,6 +39,10 @@ Times are local time in Spain (UTC+1). The plan file, with its image list and ru
 | 1 Jan 2027, 13:40 | Benchmark of the stacking protocol, v3 (voids the v2 result; 1,800 false tracks, pass mark fixed in advance) | `73a0db64a61735fb92b77f9b0ebb3a6239c303598ecf3b1abfa958c3ea872992` |
 | 1 Jan 2027, 13:40 | Validation program for v3 | `8c9c1514f02d1d230cdc8e4813b86ea7b3f0e95154ed98c0b0508b553fa93495` |
 
+## Results
+
+**Result of v3 (1 Jan 2027): FAILED.** 8 false alarms in 1,800 false tracks (0.44 %, 95 % interval 0.23-0.87 %); the limit fixed in advance was 0.30 %. Loss of injected objects at S/N 10: 10.4 % (limit 15 %, met). All 8 came from groups of 3 or 4 images. Thresholds were not changed after seeing this. The v2 figure of 0.42 % is void. Results file SHA-256: `dbdd30ea66bfb677b53c294f90dccdb4b4fcd36c3b12893e0eaa1ee37e43e9d0`
+
 ## Data
 
 - Images: NOIRLab Astro Data Archive (DECam).
