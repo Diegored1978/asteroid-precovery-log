@@ -1,0 +1,76 @@
+{
+ "nombre": "Banco de pruebas del protocolo de comprobacion de detecciones apiladas",
+ "version": 1,
+ "fecha_congelado_utc": "2027-01-01T09:37:24Z",
+ "proposito": "Medir con que frecuencia nuestros controles dan por buena una deteccion que no existe (falsos positivos) y con que frecuencia rechazan una que si existe (falsos negativos). Sin estos dos numeros el protocolo no vale para ofrecerselo a nadie.",
+ "protocolo_bajo_prueba": {
+  "descripcion": "Los controles tal como estan congelados hoy. No se tocan durante el banco.",
+  "controles": [
+   "C1 S/N de la suma por encima del S/N previsto, con falsas esperadas < 0.05",
+   "C2 pistas falsas: apilar con vectores fuera de la trayectoria no produce nada a ese S/N",
+   "C3 inyeccion: se recupera >= 80% de asteroides sinteticos de ese brillo",
+   "C4 longitud de raya entre 0.90 y 1.10 veces movimiento x exposicion, y direccion dentro de 10 grados",
+   "C5 raya uniforme en 4 tramos y extremos consistentes",
+   "C6 la deteccion sobrevive en dos mitades independientes de las imagenes",
+   "C7 residuos astrometricos < 0.3 arcsec frente a la orbita publicada, con Gaia DR3",
+   "C8 ninguna estrella de Gaia dentro del radio de busqueda"
+  ],
+  "veredicto": "APRUEBA solo si C1..C8 pasan todos. Cualquier fallo es RECHAZA.",
+  "regla": "Ningun umbral se modifica despues de ver un resultado del banco. Si alguno resulta mal elegido, se dice y se publica un banco v2 con datos nuevos."
+ },
+ "casos_negativos": {
+  "definicion": "El objeto no puede estar ahi. Un APRUEBA es un falso positivo.",
+  "N1_fuera_de_trayectoria": {
+   "como": "Mismas imagenes, mismo modulo de velocidad, direccion girada al azar entre 30 y 330 grados.",
+   "n_objetivo": 400,
+   "semilla": 20270101
+  },
+  "N2_trayectoria_prestada": {
+   "como": "Velocidad y direccion reales de un asteroide de la lista, aplicadas a imagenes de otro campo y otra fecha.",
+   "n_objetivo": 100,
+   "semilla": 20270102
+  },
+  "n_total_objetivo": 500
+ },
+ "casos_positivos": {
+  "definicion": "El objeto esta ahi y lo ha confirmado un tercero: existe al menos una observacion publicada en el MPC de ese objeto en esa imagen de archivo, hecha por otra persona. Un RECHAZA es un falso negativo.",
+  "fuente": "Observaciones publicadas del MPC en imagenes de archivo publicas (DECam u otro archivo publico).",
+  "n_objetivo": 25,
+  "n_minimo_aceptable": 15,
+  "nota_de_honestidad": "Con 25 casos y cero fallos, el limite superior al 95% de la tasa de falsos negativos es aproximadamente 11%. Eso es lo maximo que este banco puede afirmar sobre falsos negativos, y se dira asi en cualquier publicacion."
+ },
+ "exclusiones": {
+  "motivo": "Los umbrales se ajustaron con estos objetos. Usarlos seria examinarse con las fotos de estudiar.",
+  "objetos_excluidos": [
+   "2016 GF1",
+   "2025 BA3",
+   "2021 LL15",
+   "2024 GO",
+   "2024 QL1",
+   "2021 VB",
+   "2016 GW220",
+   "2021 DR",
+   "2016 KO",
+   "2017 RZ15",
+   "2021 XK3",
+   "2023 XT20",
+   "2022 SJ28",
+   "2023 XM14"
+  ],
+  "imagenes_excluidas": "Cualquier imagen ya usada en este proyecto, identificada por su md5 de archivo."
+ },
+ "metricas": {
+  "falsos_positivos": "aprobados / total de casos negativos, con intervalo de Wilson al 95%",
+  "falsos_negativos": "rechazados / total de casos positivos, con intervalo de Wilson al 95%",
+  "por_control": "ademas, cuantas veces falla cada control C1..C8 por separado",
+  "se_publica": "el recuento completo, incluidos los casos en los que el protocolo falla"
+ },
+ "regla_de_parada": "Se fijan los n objetivo de antemano. No se para al ver un resultado favorable ni se amplia al ver uno desfavorable. Si no se alcanza el n, se publica el n alcanzado y por que.",
+ "que_no_mide_este_banco": [
+  "Si el objeto existe de verdad: eso solo lo resuelve una observacion nueva con telescopio.",
+  "Nada sobre imagenes que no sean de archivo publico.",
+  "Nada sobre el paso humano de decidir que merece enviarse."
+ ],
+ "quien": "Diego Martin de Vidales Martinez, con Claude, en una Raspberry Pi 5.",
+ "licencia_prevista": "CC BY 4.0"
+}
