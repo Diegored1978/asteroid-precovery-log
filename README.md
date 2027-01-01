@@ -36,6 +36,8 @@ Times are local time in Spain (UTC+1). The plan file, with its image list and ru
 | 1 Jan 2027, 10:37 | Benchmark of the detection-check protocol: 500 negative and 25 positive cases | `ebaba3b940c1713660228041137920a7aa1174e364a780514cf97a557b3e7248` |
 | 1 Jan 2027, 12:31 | Benchmark of the stacking protocol, v2 (supersedes v1; two errors found before running) | `93f7bde980e36d9a19c9012d40f955c119656208de882781f5f77f64b696d6ea` |
 | 1 Jan 2027, 12:28 | Stacking program recovered from the original notebook | `506fa17094f31cde5771a798dd216ac0a32b7ea9cc1340d89baaddab592f843c` |
+| 1 Jan 2027, 13:40 | Benchmark of the stacking protocol, v3 (voids the v2 result; 1,800 false tracks, pass mark fixed in advance) | `73a0db64a61735fb92b77f9b0ebb3a6239c303598ecf3b1abfa958c3ea872992` |
+| 1 Jan 2027, 13:40 | Validation program for v3 | `8c9c1514f02d1d230cdc8e4813b86ea7b3f0e95154ed98c0b0508b553fa93495` |
 
 ## Data
 
