@@ -1,0 +1,88 @@
+{
+ "nombre": "Banco de pruebas del protocolo de apilado",
+ "version": 2,
+ "sustituye_a": {
+  "version": 1,
+  "sha256": "ebaba3b940c1713660228041137920a7aa1174e364a780514cf97a557b3e7248",
+  "motivo": "El v1 tenia dos errores, los dos detectados ANTES de ejecutar nada y sin haber visto ningun resultado del banco. (a) Listaba ocho controles, pero cuatro de ellos (longitud y uniformidad de la raya, vecina de Gaia, residuos astrometricos) pertenecen al medidor de rayas en una sola imagen, no al apilador, y no tienen sentido sobre una suma. (b) Prometia 400 casos de trayectoria girada, y los datos en disco no dan para eso. El v1 queda publicado tal cual, con sus errores."
+ },
+ "fecha_congelado_utc": "2027-01-01T11:31:15Z",
+ "programa_bajo_prueba": {
+  "fichero": "apilador.py",
+  "sha256": "506fa17094f31cde5771a798dd216ac0a32b7ea9cc1340d89baaddab592f843c",
+  "procedencia": "Extraido literalmente del cuaderno de la busqueda original. Comprobado: reproduce 16 de los 17 grupos guardados en .cache/noche1/sumas.jsonl con diferencia menor que 1e-6 en SN y en SN sin la mejor foto; ninguno discrepa. El grupo restante tiene hoy en disco distinto numero de recortes que cuando se corrio.",
+  "umbrales": {
+   "sn_suma": 6.0,
+   "sn_sin_la_mejor": 4.0,
+   "recorte_por_foto": [
+    -4,
+    6
+   ],
+   "peso": "10**(0.4*(limite_5sigma - V))",
+   "radio": "max(1.5, s95+1) arcsec"
+  }
+ },
+ "controles_que_se_prueban": [
+  "A1 SN de la suma >= 6.0",
+  "A2 SN quitando la foto que mas aporta >= 4.0",
+  "A3 pistas falsas: como maximo 1 de 200 iguala o supera el SN",
+  "A4 inyeccion: recuperacion de objetos sinteticos a SN 4, 6, 8 y 10"
+ ],
+ "veredicto": "AVISO solo si A1 y A2 pasan y A3 no lo tumba. Cualquier otro caso es sin aviso.",
+ "regla": "Ningun umbral se modifica tras ver un resultado del banco.",
+ "casos_negativos": {
+  "definicion": "El objeto no puede estar ahi. Un AVISO es un falso positivo.",
+  "M1_centro_desplazado": {
+   "como": "Misma suma, centro de busqueda desplazado a una direccion al azar y una distancia al azar entre R+4 y 36-R arcsec del centro. Es el control que el propio protocolo declara usar.",
+   "por_grupo": 200,
+   "grupos": 17,
+   "n_objetivo": 3400,
+   "semilla": 20270101,
+   "limite_conocido": "Negativo debil: las fotos siguen alineadas sobre la trayectoria real, asi que solo se pregunta si hay un bulto en otro sitio de la misma suma."
+  },
+  "M2_trayectoria_girada": {
+   "como": "Cada recorte desplazado segun una velocidad del mismo modulo y direccion girada entre 30 y 330 grados. La luz del objeto se desalinea. Negativo fuerte.",
+   "grupos_disponibles": 2,
+   "por_grupo": 200,
+   "n_objetivo": 400,
+   "semilla": 20270102,
+   "limite_conocido": "Solo 2 grupos tienen el movimiento por imagen guardado. Es una muestra de control, no una medida. Se publica con su n y sin pretender mas."
+  }
+ },
+ "casos_positivos": {
+  "estado": "PENDIENTE. Van en un plan v3 propio, con su huella, antes de descargar nada.",
+  "motivo": "Exigen observaciones publicadas por terceros e imagenes que no estan en disco."
+ },
+ "exclusiones": {
+  "objetos": [
+   "2016 GF1",
+   "2025 BA3",
+   "2021 LL15",
+   "2024 GO",
+   "2024 QL1",
+   "2021 VB",
+   "2016 GW220",
+   "2021 DR",
+   "2016 KO",
+   "2017 RZ15",
+   "2021 XK3",
+   "2023 XT20",
+   "2022 SJ28",
+   "2023 XM14"
+  ],
+  "motivo": "Con estos se ajustaron los umbrales."
+ },
+ "metricas": {
+  "falsos_positivos": "avisos / ensayos, por separado en M1 y M2, con intervalo de Wilson al 95%",
+  "por_control": "cuantas veces tumba cada control A1..A3",
+  "se_publica": "el recuento completo, incluidos los casos en que el protocolo falla"
+ },
+ "regla_de_parada": "n fijados de antemano. No se para al ver un resultado favorable ni se amplia al ver uno desfavorable.",
+ "que_no_mide": [
+  "Si el objeto existe: eso lo resuelve una observacion nueva con telescopio.",
+  "Falsos negativos: no se miden aqui, van en el v3.",
+  "Nada sobre el medidor de rayas en una sola imagen."
+ ],
+ "quien": "D. Martin de Vidales Martinez, con Claude, en una Raspberry Pi 5.",
+ "licencia_prevista": "CC BY 4.0"
+}
